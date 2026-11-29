@@ -19,3 +19,14 @@ android {
     }
     kotlinOptions { jvmTarget = '17' }
 }
+
+// نسخ الشعار icon.png من جذر المستودع إلى موارد التطبيق
+def iconOut = layout.buildDirectory.dir("generated/icon-res")
+tasks.register('copyIcon', Copy) {
+    from('../icon.png') { rename { 'ic_launcher.png' } }
+    into(iconOut.map { it.dir('mipmap-xxxhdpi') })
+}
+android.sourceSets.main.res.srcDir(iconOut)
+tasks.matching { it.name.startsWith('merge') && it.name.endsWith('Resources') }.configureEach {
+    dependsOn 'copyIcon'
+}

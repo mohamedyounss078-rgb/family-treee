@@ -2,8 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:icon="@android:drawable/sym_def_app_icon"
-        android:label="شجرة العائلة"
+        android:icon="@mipmap/ic_launcher"
+        android:label="شجرة آيت علي"
         android:supportsRtl="true"
         android:theme="@android:style/Theme.DeviceDefault.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true">
